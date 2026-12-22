@@ -2,7 +2,8 @@
 
 A luxury watch e-commerce storefront and concierge management system inspired by Rajputana architecture and mechanical horology. Built with a dual-mode architecture that runs as a static storefront on GitHub Pages and a full-stack PHP/MySQL application on XAMPP.
 
-**Live Demo:** [shreyas7777.github.io/Muhurta](https://shreyas7777.github.io/Muhurta/)
+**Live Storefront:** [shreyas7777.github.io/Muhurta](https://shreyas7777.github.io/Muhurta/)  
+**Admin Console (Local XAMPP):** `http://localhost/Muhurta/admin/admin.php`
 
 ---
 
@@ -15,12 +16,13 @@ A luxury watch e-commerce storefront and concierge management system inspired by
 - **Acquisition Bag:** Slide-out cart drawer with quantity controls (`−` / `+`), live subtotals, currency conversion (`INR ₹` / `USD $`), and checkout.
 - **Private Salon Concierge:** Appointment booking modal for Jaipur, Mumbai, and New Delhi salons.
 
-### Admin Console (`admin/admin.php`)
-- **Dashboard Metrics:** Live revenue, order count, salon appointments, and catalog size.
-- **Order Management:** View client details and itemized acquisitions, and update fulfillment statuses (`Pending Concierge` → `Delivered`).
+### Admin Page (`admin/admin.php`)
+- **Concierge Login:** Session-based authentication protecting all administrative actions.
+- **Dashboard Metrics:** Real-time overview of total acquisition value, order count, salon appointments, and catalog size.
+- **Order Management:** View client details and itemized acquisitions, and update fulfillment statuses (`Pending Concierge` → `Confirmed` → `In Craftsmanship` → `Dispatched` → `Delivered` / `Cancelled`).
 - **Appointment Tracking:** Review and manage Private Salon viewing requests.
-- **Catalog CRUD:** Add new timepieces with image uploads, update stock levels, and remove listings.
-- **Security:** Session-based authentication, CSRF token validation, prepared PDO statements, and transactional order inserts.
+- **Catalog CRUD:** Add new timepieces with image uploads (`PNG`, `JPG`, `WEBP`), update stock levels inline, and remove listings.
+- **Security:** CSRF token validation on all forms, prepared PDO statements, and transactional order inserts.
 
 ---
 
@@ -50,7 +52,7 @@ Muhurta/
 │   ├── emerald-jaipur.png
 │   ├── ivory-hawa.png
 │   └── surya-moonphase.png
-└── admin/              # Concierge Admin Portal
-    ├── admin.php
-    ├── admin.css
-    └── admin.js
+└── admin/              # Concierge Admin Page
+    ├── admin.php       # Admin dashboard & backend handlers
+    ├── admin.css       # Admin portal stylesheet
+    └── admin.js        # Tab switching & confirmation handlers
