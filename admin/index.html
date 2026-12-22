@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUHURTA — Sovereign Concierge Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <div id="loginView" class="login-wrap">
+    <div class="login-box">
+      <h1>MUHURTA</h1>
+      <p>Concierge Admin Portal</p>
+      <div id="loginError" class="alert err" style="display:none;">Invalid credentials.</div>
+      <form id="loginForm">
+        <div class="field-group">
+          <label>Username</label>
+          <input type="text" id="loginUser" required autofocus />
+        </div>
+        <div class="field-group-lg">
+          <label>Password</label>
+          <input type="password" id="loginPass" required />
+        </div>
+        <button type="submit" class="btn btn-full">Enter Salon Console</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="dashboardView" style="display:none;">
+    <header>
+      <div class="brand">MU<span>HURTA</span> &bull; CONCIERGE</div>
+      <div class="top-actions">
+        <a href="../index.html" class="btn-ghost" target="_blank">View Storefront</a>
+        <button id="logoutBtn" class="btn-ghost btn-danger">Sign Out</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="flashMsg" class="alert" style="display:none;"></div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Total Acquisition Value</div>
+          <div class="stat-val" id="statRevenue">&#8377;0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Acquisition Orders</div>
+          <div class="stat-val" id="statOrders">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Salon Appointments</div>
+          <div class="stat-val" id="statAppts">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Archive Timepieces</div>
+          <div class="stat-val" id="statWatches">0</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="orders" id="tabBtnOrders">Orders (0)</button>
+        <button class="tab-btn" data-tab="appointments" id="tabBtnAppts">Appointments (0)</button>
+        <button class="tab-btn" data-tab="catalog" id="tabBtnCatalog">Watch Catalog (0)</button>
+      </div>
+
+      <div id="tab-orders" class="tab-panel active">
+        <div class="panel">
+          <h2>Acquisition Orders</h2>
+          <div id="ordersContainer"></div>
+        </div>
+      </div>
+
+      <div id="tab-appointments" class="tab-panel">
+        <div class="panel">
+          <h2>Private Salon Appointments</h2>
+          <div id="apptsContainer"></div>
+        </div>
+      </div>
+
+      <div id="tab-catalog" class="tab-panel">
+        <div class="panel">
+          <h2>Add New Timepiece</h2>
+          <form id="addWatchForm">
+            <div class="form-grid">
+              <div>
+                <label>Timepiece Name</label>
+                <input type="text" id="wName" placeholder="e.g., Udaipur Sapphire" required />
+              </div>
+              <div>
+                <label>Reference / Specs</label>
+                <input type="text" id="wRef" placeholder="e.g., Calibre III • 40mm" required />
+              </div>
+              <div>
+                <label>Category</label>
+                <select id="wCategory">
+                  <option value="dress">Dress</option>
+                  <option value="complication">Complication</option>
+                  <option value="limited">Limited</option>
+                </select>
+              </div>
+              <div>
+                <label>Price (INR)</label>
+                <input type="number" id="wPrice" placeholder="450000" required />
+              </div>
+              <div>
+                <label>Badge Label</label>
+                <input type="text" id="wBadge" value="Signature" required />
+              </div>
+              <div>
+                <label>Initial Stock</label>
+                <input type="number" id="wStock" value="5" min="0" required />
+              </div>
+              <div>
+                <label>Image Path</label>
+                <input type="text" id="wImg" value="assets/obsidian-calibre.png" required />
+              </div>
+            </div>
+            <button type="submit" class="btn">Add to Archive</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Current Archive</h2>
+          <div id="catalogContainer"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="static.js"></script>
+</body>
+</html>
