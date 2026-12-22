@@ -1,38 +1,35 @@
 # MUHURTA — Jaipur Haute Horlogerie
 
-A full-stack luxury watch e-commerce storefront and concierge admin portal inspired by Rajputana architectural geometry (*jharokha* arches and *jaali* dividers) and minimalist mechanical horology.
+A luxury watch e-commerce storefront and concierge management system inspired by Rajputana architecture and mechanical horology. Built with a dual-mode architecture that runs as a static storefront on GitHub Pages and a full-stack PHP/MySQL application on XAMPP.
 
-## Live Demo
-- **Interactive Storefront:** [https://shreyas7777.github.io/Muhurta/](https://shreyas7777.github.io/Muhurta/)
-
-> **Note for Reviewers:** The live GitHub Pages link runs the interactive frontend (`index.html`) backed by browser `localStorage` so you can test the watch dial preloader, catalog filters, currency toggle, Bespoke Atelier customizer, checkout, and salon booking immediately. The complete **PHP 8 + MySQL (PDO)** backend (`index.php`, `api.php`, `admin.php`, `database.sql`) is included in this repository for full-stack local deployment via XAMPP.
+**Live Demo:** [shreyas7777.github.io/Muhurta](https://shreyas7777.github.io/Muhurta/)
 
 ---
 
-## Key Features
+## Features
 
 ### Storefront
-- **Watch Dial Preloader:** Custom SVG mechanical dial with sweeping golden bezel progress arc and animated hands.
-- **Live Mechanical Hero Timepiece:** Real-time working analog clock rendered in SVG inside a Rajputana *jharokha* arch frame.
-- **Dynamic Archive & Filtering:** Filter timepieces by category (*All, Dress, Complication, Limited*) with instant **INR (₹) / USD ($)** currency conversion.
-- **Bespoke Atelier Customizer:** Live dial enamel switcher, case metal selector, and custom dial inscription preview that adds bespoke commissions directly to the bag.
-- **Acquisition Bag & Private Salon Concierge:** Slide-out cart drawer, full checkout flow, and Private Salon appointment booking.
+- **Live Mechanical Preview:** Real-time SVG analog watch in the hero section with a custom watch-dial preloader.
+- **Collection & Quick-View:** Filterable timepiece archive (`All`, `Dress`, `Complication`, `Limited`) with a Quick-View modal displaying full horological specifications.
+- **Bespoke Atelier:** Interactive dial customizer for enamel color, case metal, and custom dial inscriptions with live SVG updates.
+- **Acquisition Bag:** Slide-out cart drawer with quantity controls (`−` / `+`), live subtotals, currency conversion (`INR ₹` / `USD $`), and checkout.
+- **Private Salon Concierge:** Appointment booking modal for Jaipur, Mumbai, and New Delhi salons.
 
-### Full-Stack Backend & Admin Console (PHP + MySQL)
-- **REST API (`api.php`):** JSON endpoints for loading catalog inventory, creating transactional orders (`orders` + `order_items`), and saving Private Salon appointments using prepared PDO statements.
-- **Protected Admin Dashboard (`admin.php`):**
-  - Session-based authentication and CSRF token protection
-  - Revenue, order, appointment, and catalog KPI overview
-  - Order status management (*Pending Concierge → Delivered*)
-  - Watch catalog management with live stock updates and image uploads into `assets/`
+### Admin Console (`admin/admin.php`)
+- **Dashboard Metrics:** Live revenue, order count, salon appointments, and catalog size.
+- **Order Management:** View client details and itemized acquisitions, and update fulfillment statuses (`Pending Concierge` → `Delivered`).
+- **Appointment Tracking:** Review and manage Private Salon viewing requests.
+- **Catalog CRUD:** Add new timepieces with image uploads, update stock levels, and remove listings.
+- **Security:** Session-based authentication, CSRF token validation, prepared PDO statements, and transactional order inserts.
 
 ---
 
 ## Tech Stack
-- **Frontend:** HTML5, CSS3 (Custom Properties, Grid, Flexbox, SVG Animations), Vanilla JavaScript (Fetch API, LocalStorage)
-- **Backend:** PHP 8 (PDO, Sessions, CSRF Protection, File Uploads)
-- **Database:** MySQL (`database.sql`)
-- **Local Server:** XAMPP (Apache + MySQL)
+
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript (ES6+), Inline SVG
+- **Backend:** PHP (PDO), REST-style JSON API (`api.php`)
+- **Database:** MySQL / MariaDB (`database.sql`)
+- **Dual-Mode Architecture:** `index.html` runs on `localStorage` for static hosting, while `index.php` sets `data-mode="api"` to switch `script.js` to live PHP/MySQL endpoints.
 
 ---
 
@@ -40,15 +37,20 @@ A full-stack luxury watch e-commerce storefront and concierge admin portal inspi
 
 ```text
 Muhurta/
-├── assets/
+├── index.html          # Static storefront (GitHub Pages / localStorage)
+├── index.php           # Dynamic storefront (XAMPP / MySQL API)
+├── style.css           # Shared storefront stylesheet
+├── script.js           # Shared dual-mode storefront logic
+├── api.php             # JSON API for catalog, checkout, and appointments
+├── db.php              # PDO database connection
+├── database.sql        # MySQL schema and seed data
+├── README.md
+├── assets/             # Product photography
 │   ├── obsidian-calibre.png
 │   ├── emerald-jaipur.png
 │   ├── ivory-hawa.png
 │   └── surya-moonphase.png
-├── index.html          # Static interactive demo for GitHub Pages
-├── index.php           # Full-stack storefront connected to MySQL
-├── api.php             # PHP REST API (catalog, checkout, appointments)
-├── db.php              # PDO MySQL connection
-├── admin.php           # Protected Admin Concierge Dashboard
-├── database.sql        # MySQL schema and seed data
-└── README.md
+└── admin/              # Concierge Admin Portal
+    ├── admin.php
+    ├── admin.css
+    └── admin.js
